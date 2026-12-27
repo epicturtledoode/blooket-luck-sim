@@ -1,16 +1,6 @@
-import numpy as np
-# Variables
-game_length = 420 #how many seconds the players would have to play the game (not how many seconds each trial will run for)
-gamemode = input("Choose the Blooket gamemode: Gold Quest, Fishing Frenzy, Cyber Hack: ").split()[0].lower()
+import random
 
-try: 
-    skill3 = int(input("\n3 players will be created.\nPlayer #1 will have 100% skill, meaning they get every question correct.\nPlayer #2 will have 0% skill, meaning they guess every question.\nAs a number 1-99, how much skill should Player #3 have? "))
-except ValueError:
-    skill3 = int(input("Please enter a number in integer form, e.x 50 "))
-
-print(str(skill3))
-print("Trial 1: ")
-
+# Odds 
 cyberhack_odds = {
     "0": 3/74,
     "10": 4/74,
@@ -47,8 +37,45 @@ fishing_odds = {
     (25000,50000): 2/25, #Catch of the Day start
     (50000,100000): 7/100,
     (250000,500000): 3/50,
-    (500000,700000): 3/250,
+    (500000,700000): 3/250, #Angler’s Legend start
     (750000,1000000): 17/400,
     (1000000,2000000): 21/2000,
     (1500000,2500000): 1/2000
 }
+
+# ------ Variables ------
+
+gameLength = 420 #how many seconds the players would have to play the game (not how many seconds each trial will run for)
+skill1 = 1
+skill2 = 0
+minAnswerTime = 3
+maxAnswerTime = 5
+wrongAnswerPenalty = 3 #how many seconds a player is stopped for if they answer incorrectly
+
+gamemode = input("Choose the Blooket gamemode: Gold Quest, Fishing Frenzy, Cyber Hack: ").split()[0].lower()
+
+try: 
+    skill3 = int(input("\n3 players will be created.\nPlayer #1 will have 100% skill, meaning they get every question correct.\nPlayer #2 will have 0% skill, meaning they guess every question.\nAs a number 1-99, how much skill should Player #3 have? "))
+except ValueError:
+    skill3 = int(input("Please enter a number in integer form, e.x 50 "))
+
+trials = int(input("How many trials do you want to run? Recommended: 20 "))
+
+if gamemode == "cyber":
+    for i in range(trials):
+        cyberrolls1 = []
+        cyberrolls2 = []
+        cyberrolls3 = []
+        questions1 = gameLength / minAnswerTime
+        while questions1 > 0:
+            questions1 -= 1
+            result = random.choices(list(cyberhack_odds.keys()), weights=list(cyberhack_odds.values()))[0]
+            cyberrolls1.append(result)
+        
+        print(str(len(cyberrolls1))+" trial "+str(i))
+
+elif gamemode == "fishing":
+    pass
+
+elif gamemode == "gold":
+    pass
