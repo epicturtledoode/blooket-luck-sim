@@ -32,7 +32,7 @@ fishing_odds = {
     (7000,10000): 2/25, #Epic Grab start
     (10000,15000): 3/20,
     (12000,20000): 2/25,
-    (13000-25000): 2/25,
+    (13000,25000): 2/25,
     (15000,30000): 1/20,
     (25000,50000): 2/25, #Catch of the Day start
     (50000,100000): 7/100,
@@ -48,8 +48,8 @@ fishing_odds = {
 gameLength = 420 #how many seconds the players would have to play the game (not how many seconds each trial will run for)
 skill1 = 1
 skill2 = 0
-minAnswerTime = 3
-maxAnswerTime = 5
+minAnswerTime = 4
+maxAnswerTime = 7
 wrongAnswerPenalty = 3 #how many seconds a player is stopped for if they answer incorrectly
 
 gamemode = input("Choose the Blooket gamemode: Gold Quest, Fishing Frenzy, Cyber Hack: ").split()[0].lower()
@@ -63,16 +63,24 @@ trials = int(input("How many trials do you want to run? Recommended: 20 "))
 
 if gamemode == "cyber":
     for i in range(trials):
-        cyberrolls1 = []
-        cyberrolls2 = []
-        cyberrolls3 = []
+        cyberpoints1 = 0
+        cyberpoints2 = 0
+        cyberpoints3 = 0
         questions1 = gameLength / minAnswerTime
+
         while questions1 > 0:
             questions1 -= 1
             result = random.choices(list(cyberhack_odds.keys()), weights=list(cyberhack_odds.values()))[0]
-            cyberrolls1.append(result)
+
+            try:
+                cyberpoints1 += int(result)
+            except ValueError:
+                if result == "Double":
+                    cyberpoints1 *= 2
+                elif result == "Triple":
+                    cyberpoints1 *= 3
         
-        print(str(len(cyberrolls1))+" trial "+str(i))
+        print(str(cyberpoints1)+" trial "+str(i+1))
 
 elif gamemode == "fishing":
     pass
