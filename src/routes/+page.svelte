@@ -1,27 +1,46 @@
-<script>
-    let gamemode = $state("")
+<script lang="ts">
+    let gamemode = $state<string>("");
+    let skill1 = $state<number>(50);
+    let skill2 = $state<number>(50);
+    let skill3 = $state<number>(50);
+    let luck1 = $state<number>(50);
+    let luck2 = $state<number>(50);
+    let luck3 = $state<number>(50);
 </script>
 
 <h1 class="title">Blooket Gamemodes Luck Simulator</h1>
-<p>Choose a gamemode:</p>
 
-<div class="gamemodes">
-    <button onclick={() => gamemode = "cyber"}>
-        <img src="/images/cyber.png" alt="Cyber Hack">
-    </button>
-    <button onclick={() => gamemode = "fishing"}>
-        <img src="/images/fishing.webp" alt="Fishing Frenzy">
-    </button>
-    <button onclick={() => gamemode = "gold"}>
-        <img src="/images/gold.webp" alt="Gold Quest">
-    </button>
+<div id="step1">
+    <h2>1.<span>Choose a gamemode:</span></h2>
+    <div class="gamemodes">
+        <button onclick={() => gamemode = "cyber"}>
+            <img src="/images/cyber.png" alt="Cyber Hack">
+        </button>
+        <button onclick={() => gamemode = "fishing"}>
+            <img src="/images/fishing.webp" alt="Fishing Frenzy">
+        </button>
+        <button onclick={() => gamemode = "gold"}>
+            <img src="/images/gold.webp" alt="Gold Quest">
+        </button>
+    </div>
+</div>
+
+<div id="step2">
+    <h2>2.<span>Define luck and skill levels</span></h2>
+    <div class="lucksliders">
+        <div>
+            <p>Player 1 Luck Score: {luck1}</p>
+            <input type="range" min="0" max="100" bind:value={luck1} style="--progress: {luck1}%">
+        </div>
+    </div>
 </div>
 
 <style lang="scss">
-    $background-color: #18101c;
+    $bg-color: #18101c;
     $accent1-color: #d1700f;
     $accent2-color: #8a1cc9;
-    $contrast-color: #f8f5fa;
+    $text-color: #f8f5fa;
+
     @font-face {
         font-family: 'IBMPlexSerif';
         src: url('/fonts/IBMPlexSerif-Regular.woff2') format('woff2');
@@ -37,23 +56,61 @@
     }
 
     :global(body) {
-        font-family: 'IBMPlexSerif', serif
+        font-family: 'IBMPlexSerif', serif;
+        background-color: $bg-color;
+        color: $text-color;
+    }
+    
+    .title {
+        text-align: center;
+        font-family: 'IBMPlexMono', sans-serif;
+    }
+
+    h2 {
+        font-family: 'IBMPlexMono', sans-serif;
+    }
+
+    #step1 {
+        border: 1px solid $accent1-color;
+        padding: 1vh;
+        
+        span {
+            padding-left: 10px;
+        }
     }
 
     .gamemodes {
         display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: 20px;
+        grid-template-columns: repeat(auto-fit,minmax(min(90%,250px), 1fr));
+        gap: 15px;
 
         button {
             cursor: pointer;
-            border: 1px solid black;
+            border: 1px solid $accent1-color;
+            width: 100%;
+        }
+
+        img {
+            width: 100%;
         }
     }
 
-    .title {
-        text-align: center;
-        font-family: 'IBMPlexMono', sans-serif
-    }
+    #step2 {
 
+        span {
+            padding-left: 10px;
+        }
+
+        .lucksliders {
+            display: grid;
+            gap: 1.5rem;
+
+            div {
+                grid-row: span 1;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+    }
 </style>
