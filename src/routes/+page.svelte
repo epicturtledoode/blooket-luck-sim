@@ -1,16 +1,16 @@
 <script lang="ts">
     let gamemode = $state<string>("");
-    let skill1 = $state<number>(50);
+    let skill1 = $state<number>(100);
     let skill2 = $state<number>(50);
     let skill3 = $state<number>(50);
     let luck1 = $state<number>(50);
-    let luck2 = $state<number>(50);
+    let luck2 = $state<number>(100);
     let luck3 = $state<number>(50);
 </script>
 
 <h1 class="title">Blooket Gamemodes Luck Simulator</h1>
 
-<div id="step1">
+<div id="step">
     <h2>1.<span>Choose a gamemode:</span></h2>
     <div class="gamemodes">
         <button onclick={() => gamemode = "cyber"}>
@@ -25,12 +25,29 @@
     </div>
 </div>
 
-<div id="step2">
+<div id="step">
     <h2>2.<span>Define luck and skill levels</span></h2>
-    <div class="lucksliders">
-        <div>
-            <p>Player 1 Luck Score: {luck1}</p>
-            <input type="range" min="0" max="100" bind:value={luck1} style="--progress: {luck1}%">
+    <div class="playerconfigs">
+        <div class="playerconfig">
+            <h2>Player 1</h2>
+            <p>Skill Score: {skill1}</p>
+            <input type="range" min="0" max="100" bind:value={skill1}>
+            <p>Luck Score: {luck1}</p>
+            <input type="range" min="0" max="100" bind:value={luck1}>
+        </div>
+        <div class="playerconfig">
+            <h2>Player 2</h2>
+            <p>Skill Score: {skill2}</p>
+            <input type="range" min="0" max="100" bind:value={skill2}>
+            <p>Luck Score: {luck2}</p>
+            <input type="range" min="0" max="100" bind:value={luck2}>
+        </div>
+        <div class="playerconfig">
+            <h2>Player 3</h2>
+            <p>Skill Score: {skill3}</p>
+            <input type="range" min="0" max="100" bind:value={skill3}>
+            <p>Luck Score: {luck3}</p>
+            <input type="range" min="0" max="100" bind:value={luck3}>
         </div>
     </div>
 </div>
@@ -70,13 +87,9 @@
         font-family: 'IBMPlexMono', sans-serif;
     }
 
-    #step1 {
-        border: 1px solid $accent1-color;
+    #step {
         padding: 1vh;
-        
-        span {
-            padding-left: 10px;
-        }
+        margin: 1vh;
     }
 
     .gamemodes {
@@ -95,22 +108,14 @@
         }
     }
 
-    #step2 {
-
-        span {
-            padding-left: 10px;
-        }
-
-        .lucksliders {
-            display: grid;
-            gap: 1.5rem;
-
-            div {
-                grid-row: span 1;
-                display: flex;
-                align-items: center;
-                gap: 1rem;
-            }
+    .playerconfigs {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 10px;
+        
+        .playerconfig {
+            border: 1px solid $accent1-color;
+            padding: 1vh;
         }
     }
 </style>
