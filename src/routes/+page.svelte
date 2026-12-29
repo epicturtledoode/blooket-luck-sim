@@ -10,6 +10,14 @@
 
 <h1 class="title">Blooket Gamemodes Luck Simulator</h1>
 
+<div class="panel">
+    <div class="navbar">
+        <button class="active">Config</button>
+        <button>Graph</button>
+        <button>About</button>
+    </div>
+</div>
+
 <div id="step">
     <h2>1.<span>Choose a gamemode:</span></h2>
     <div class="gamemodes">
@@ -81,6 +89,40 @@
     .title {
         text-align: center;
         font-family: 'IBMPlexMono', sans-serif;
+        background-color: $accent2-color;
+    }
+
+    .panel {
+        border: 1px solid $accent1-color;
+        
+
+        .navbar {
+            display: flex;
+            gap: 5px;
+
+            button {
+                outline: 2px solid $accent2-color;
+                border: 2px solid transparent;
+                background: transparent;
+                padding: 0.25rem 1.25em;
+                transform: skewX(-20deg);
+                color: $text-color;
+                font-family: 'IBMPlexMono', sans-serif;
+                cursor: pointer;
+
+                &.active {
+                    color: $text-color;
+                    border: 2px solid $bg-color;
+                    background-color: $accent1-color;
+                }
+
+                &:hover {
+                    color: $bg-color;
+                    border: 2px solid $bg-color;
+                    background-color: $accent2-color;
+                }
+            }
+        }
     }
 
     h2 {
@@ -94,7 +136,7 @@
 
     .gamemodes {
         display: grid;
-        grid-template-columns: repeat(auto-fit,minmax(min(90%,250px), 1fr));
+        grid-template-columns: repeat(auto-fit,minmax(150px, 1fr));
         gap: 15px;
 
         button {
@@ -110,10 +152,11 @@
 
     .playerconfigs {
         display: grid;
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(auto-fit,(3,1fr));
         gap: 10px;
         
         .playerconfig {
+            grid-row: span;
             border: 1px solid $accent1-color;
             padding: 1vh;
         }
