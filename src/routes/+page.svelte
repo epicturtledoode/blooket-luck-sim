@@ -10,53 +10,53 @@
 
 <h1 class="title">Blooket Gamemodes Luck Simulator</h1>
 
-<div class="panel">
-    <div class="navbar">
-        <button class="active">Config</button>
-        <button>Graph</button>
-        <button>About</button>
-    </div>
+<div class="navbar">
+    <button class="active">Config</button>
+    <button>Graph</button>
+    <button>About</button>
 </div>
 
-<div id="step">
-    <h2>1.<span>Choose a gamemode:</span></h2>
-    <div class="gamemodes">
-        <button onclick={() => gamemode = "cyber"}>
-            <img src="/images/cyber.png" alt="Cyber Hack">
-        </button>
-        <button onclick={() => gamemode = "fishing"}>
-            <img src="/images/fishing.webp" alt="Fishing Frenzy">
-        </button>
-        <button onclick={() => gamemode = "gold"}>
-            <img src="/images/gold.webp" alt="Gold Quest">
-        </button>
+<div class="mainpanel">
+    <div class="panel">
+        <p>1. Choose a gamemode:</p>
+        <div class="gamemodes">
+            <button onclick={() => gamemode = "cyber"}>
+                <img src="/images/cyber.png" alt="Cyber Hack">
+            </button>
+            <button onclick={() => gamemode = "fishing"}>
+                <img src="/images/fishing.webp" alt="Fishing Frenzy">
+            </button>
+            <button onclick={() => gamemode = "gold"}>
+                <img src="/images/gold.webp" alt="Gold Quest">
+            </button>
+        </div>
     </div>
-</div>
+    <div class="panel">
+        <p>2. Define luck and skill levels</p>
+        <div class="playerconfigs">
+            <div class="playerconfig">
+                <h2>Player 1</h2>
+                <p>Skill Score: {skill1}</p>
+                <input type="range" min="0" max="100" bind:value={skill1}>
+                <p>Luck Score: {luck1}</p>
+                <input type="range" min="0" max="100" bind:value={luck1}>
+            </div>
+            <div class="playerconfig">
+                <h2>Player 2</h2>
+                <p>Skill Score: {skill2}</p>
+                <input type="range" min="0" max="100" bind:value={skill2}>
+                <p>Luck Score: {luck2}</p>
+                <input type="range" min="0" max="100" bind:value={luck2}>
+            </div>
+            <div class="playerconfig">
+                <h2>Player 3</h2>
+                <p>Skill Score: {skill3}</p>
+                <input type="range" min="0" max="100" bind:value={skill3}>
+                <p>Luck Score: {luck3}</p>
+                <input type="range" min="0" max="100" bind:value={luck3}>
+            </div>
+        </div>
 
-<div id="step">
-    <h2>2.<span>Define luck and skill levels</span></h2>
-    <div class="playerconfigs">
-        <div class="playerconfig">
-            <h2>Player 1</h2>
-            <p>Skill Score: {skill1}</p>
-            <input type="range" min="0" max="100" bind:value={skill1}>
-            <p>Luck Score: {luck1}</p>
-            <input type="range" min="0" max="100" bind:value={luck1}>
-        </div>
-        <div class="playerconfig">
-            <h2>Player 2</h2>
-            <p>Skill Score: {skill2}</p>
-            <input type="range" min="0" max="100" bind:value={skill2}>
-            <p>Luck Score: {luck2}</p>
-            <input type="range" min="0" max="100" bind:value={luck2}>
-        </div>
-        <div class="playerconfig">
-            <h2>Player 3</h2>
-            <p>Skill Score: {skill3}</p>
-            <input type="range" min="0" max="100" bind:value={skill3}>
-            <p>Luck Score: {luck3}</p>
-            <input type="range" min="0" max="100" bind:value={luck3}>
-        </div>
     </div>
 </div>
 
@@ -92,36 +92,43 @@
         background-color: $accent2-color;
     }
 
-    .panel {
-        border: 1px solid $accent1-color;
-        
+    .navbar {
+        display: flex;
+        gap: 7px;
+        margin-bottom: 10px;
 
-        .navbar {
-            display: flex;
-            gap: 5px;
+        button {
+            outline: 2px solid $accent2-color;
+            border: 2px solid transparent;
+            background: transparent;
+            padding: 0.25rem 1.25em;
+            transform: skewX(-20deg);
+            color: $text-color;
+            font-family: 'IBMPlexMono', sans-serif;
+            cursor: pointer;
 
-            button {
-                outline: 2px solid $accent2-color;
-                border: 2px solid transparent;
-                background: transparent;
-                padding: 0.25rem 1.25em;
-                transform: skewX(-20deg);
+            &.active {
                 color: $text-color;
-                font-family: 'IBMPlexMono', sans-serif;
-                cursor: pointer;
-
-                &.active {
-                    color: $text-color;
-                    border: 2px solid $bg-color;
-                    background-color: $accent1-color;
-                }
-
-                &:hover {
-                    color: $bg-color;
-                    border: 2px solid $bg-color;
-                    background-color: $accent2-color;
-                }
+                border: 2px solid $bg-color;
+                background-color: $accent1-color;
+                outline: 2px solid $text-color;
             }
+
+            &:hover {
+                border: 2px solid $bg-color;
+                background-color: $accent2-color;
+            }
+        }
+    }
+
+    .mainpanel {
+        border: 1px solid $accent1-color;
+        padding: 0.5rem;
+        display: flex;
+
+        .panel {
+            border: 1px solid $accent1-color;
+            padding: 0.5rem;
         }
     }
 
@@ -135,18 +142,14 @@
     }
 
     .gamemodes {
+        margin-top: 10px;
         display: grid;
-        grid-template-columns: repeat(auto-fit,minmax(150px, 1fr));
+        grid-template-rows: repeat(auto-fit);
         gap: 15px;
 
         button {
             cursor: pointer;
             border: 1px solid $accent1-color;
-            width: 100%;
-        }
-
-        img {
-            width: 100%;
         }
     }
 
