@@ -22,8 +22,8 @@
 
 <div class="mainpanel">
     <div class="panel">
-        <p>1. Choose a gamemode:</p>
         <div class="gamemodes">
+            <p>1. Choose a gamemode:</p>
             <button onclick={() => gamemode = "cyber"}>
                 <img src="/images/cyber.png" alt="Cyber Hack">
             </button>
@@ -34,7 +34,7 @@
                 <img src="/images/gold.webp" alt="Gold Quest">
             </button>
         </div>
-    </div>
+    <!-- </div>
     <div class="panel">
         <p>2. Define luck and skill levels</p>
         <div class="playerconfigs">
@@ -59,7 +59,7 @@
                 <p>Luck Score: {luck3}</p>
                 <input type="range" min="0" max="100" bind:value={luck3}>
             </div>
-        </div>
+        </div> -->
 
     </div>
 </div>
@@ -90,15 +90,13 @@
         color: $text-color;
     }
 
+// Header //////////////////////////////////////
 
     .navbar {
         display: flex;
         align-items: center;
         gap: 7px;
-        margin-bottom: 10px;
         padding: 0 0.5rem;
-        border-bottom: 1px dashed $accent2-color;
-
 
         .title {
             font-family: 'IBMPlexMono', sans-serif;
@@ -115,7 +113,6 @@
         
         .tabs {
             margin-left: auto;
-            margin-right: 0.5rem;
         }
 
         button {
@@ -142,10 +139,14 @@
         }
     }
 
+// Terminal //////////////////////////////////////
+    
     .mainpanel {
         border: 1px solid $accent2-color;
+        margin: 0 0.5rem;
         padding: 0.5rem;
-        display: flex;
+        display: grid;
+        grid-template-columns: auto auto auto;
 
         .panel {
             border: 1px solid $accent1-color;
@@ -163,14 +164,17 @@
     }
 
     .gamemodes {
-        margin-top: 10px;
-        display: grid;
-        grid-template-rows: repeat(auto-fit);
-        gap: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
 
         button {
             cursor: pointer;
             border: 1px solid $accent1-color;
+
+            img {
+                max-width: 100%;
+            }
         }
     }
 
