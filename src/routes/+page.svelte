@@ -1,5 +1,8 @@
 <script lang="ts">
     let gamemode = $state<string>("");
+    let gamelength = $state<number>(7);
+    let trials = $state<number>(15);
+
     let skill1 = $state<number>(100);
     let skill2 = $state<number>(50);
     let skill3 = $state<number>(50);
@@ -22,7 +25,7 @@
 
 <div class="mainpanel">
     <div class="panel">
-        <div class="gamemodesbox">
+        <div class="minipanel">
             <p>Choose a gamemode:</p>
             <div class="gamemodes">
                 <button onclick={() => gamemode = "cyber"}>
@@ -37,22 +40,23 @@
             </div>
         </div>
         <div>
-            <p>Game length (s)</p>
-        </div>
-        <div>
-            <p>P1 answer time range (s)</p>
+            <p>Game length (minutes): {gamelength}</p>
+            <input type="range" min="5" max="10" bind:value={gamelength}>
+            <p># of trials: {trials}</p>
+            <input type="range" min="5" max="25" bind:value={trials}>
         </div>
     </div>
 
     <div class="panel">
         <p>Define luck and skill levels</p>
-        <!--<div class="playerconfigs">
+        <div class="playerconfigs">
             <div class="playerconfig">
                 <h2>Player 1</h2>
                 <p>Skill Score: {skill1}</p>
                 <input type="range" min="0" max="100" bind:value={skill1}>
                 <p>Luck Score: {luck1}</p>
                 <input type="range" min="0" max="100" bind:value={luck1}>
+                <p>Answer time range: </p>
             </div>
             <div class="playerconfig">
                 <h2>Player 2</h2>
@@ -68,7 +72,7 @@
                 <p>Luck Score: {luck3}</p>
                 <input type="range" min="0" max="100" bind:value={luck3}>
             </div>
-        </div> -->
+        </div>
     </div>
     <div class="panel">
         <p>Variable Explainations</p>
@@ -170,31 +174,44 @@
             border: 1px solid $text-color;
             background-color: $bg-color;
             padding: 0.5rem;
+            padding-top: 0%;
+        }
+
+        .minipanel {
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid $accent2-color;
         }
     }
 
-    .gamemodesbox {
-        border-bottom: 1px solid $accent2-color;
+// Gamemodes //////////////////////////////////////
+    .gamemodes {
+        display: flex;
+        align-items: center;
+        gap: 5px;
 
-        .gamemodes {
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        button {
+            cursor: pointer;
+            background-color: transparent;
+            opacity: 70%;
 
-            button {
-                cursor: pointer;
-                border: 1px solid $accent1-color;
+            &:hover {
+                opacity: 100%;
+                background-color: transparent;
+                border: 2px solid $accent2-color;
+            }
 
-                img {
-                    max-width: 100%;
-                }
+            img {
+                max-width: 100%;
+                justify-content: center;
+                background-color: #d1700f;
             }
         }
     }
 
+// Player Configs //////////////////////////////////////
+
     .playerconfigs {
-        display: grid;
-        grid-template-columns: repeat(auto-fit,(3,1fr));
+        display: flex;
         gap: 10px;
         
         .playerconfig {
