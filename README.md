@@ -1,4 +1,4 @@
-# blooket-luck-sim
+# Blooket Luck Simulator
 Blooket is an educational quiz game platform similar to Kahoot but known for its gamemodes. These gamemodes include Fishing Frenzy, Cyber Hack, and Gold Quest. Students often fight over which game modes require the most luck. This simulation aims to find the most luck based Blooket gamemode. 
 
 # How to Use 

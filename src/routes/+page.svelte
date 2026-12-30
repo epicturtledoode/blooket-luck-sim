@@ -8,12 +8,16 @@
     let luck3 = $state<number>(50);
 </script>
 
-<h1 class="title">Blooket Gamemodes Luck Simulator</h1>
-
 <div class="navbar">
-    <button class="active">Config</button>
-    <button>Graph</button>
-    <button>About</button>
+    <div>
+        <h3 class="title">Blooket Gamemodes Luck Simulator</h3>
+        <p class="subtitle">Human spaghetti code by epicturtledude</p>
+    </div>
+    <div class="tabs">
+        <button class="active">Config</button>
+        <button>Graph</button>
+        <button>About</button>
+    </div>
 </div>
 
 <div class="mainpanel">
@@ -85,17 +89,34 @@
         background-color: $bg-color;
         color: $text-color;
     }
-    
-    .title {
-        text-align: center;
-        font-family: 'IBMPlexMono', sans-serif;
-        background-color: $accent2-color;
-    }
+
 
     .navbar {
         display: flex;
+        align-items: center;
         gap: 7px;
         margin-bottom: 10px;
+        padding: 0 0.5rem;
+        border-bottom: 1px dashed $accent2-color;
+
+
+        .title {
+            font-family: 'IBMPlexMono', sans-serif;
+            border-bottom: 1px solid $accent1-color;
+            margin-bottom: 0px;
+        }
+
+        .subtitle {
+            font-family: 'IBMPlexMono', sans-serif;
+            font-style: italic;
+            color: rgba($text-color,0.5);
+            margin-top: 5px;
+        }
+        
+        .tabs {
+            margin-left: auto;
+            margin-right: 0.5rem;
+        }
 
         button {
             outline: 2px solid $accent2-color;
@@ -122,7 +143,7 @@
     }
 
     .mainpanel {
-        border: 1px solid $accent1-color;
+        border: 1px solid $accent2-color;
         padding: 0.5rem;
         display: flex;
 
