@@ -22,22 +22,31 @@
 
 <div class="mainpanel">
     <div class="panel">
-        <div class="gamemodes">
-            <p>1. Choose a gamemode:</p>
-            <button onclick={() => gamemode = "cyber"}>
-                <img src="/images/cyber.png" alt="Cyber Hack">
-            </button>
-            <button onclick={() => gamemode = "fishing"}>
-                <img src="/images/fishing.webp" alt="Fishing Frenzy">
-            </button>
-            <button onclick={() => gamemode = "gold"}>
-                <img src="/images/gold.webp" alt="Gold Quest">
-            </button>
+        <div class="gamemodesbox">
+            <p>Choose a gamemode:</p>
+            <div class="gamemodes">
+                <button onclick={() => gamemode = "cyber"}>
+                    <img src="/images/cyber.png" alt="Cyber Hack">
+                </button>
+                <button onclick={() => gamemode = "fishing"}>
+                    <img src="/images/fishing.webp" alt="Fishing Frenzy">
+                </button>
+                <button onclick={() => gamemode = "gold"}>
+                    <img src="/images/gold.webp" alt="Gold Quest">
+                </button>
+            </div>
         </div>
-    <!-- </div>
+        <div>
+            <p>Game length (s)</p>
+        </div>
+        <div>
+            <p>P1 answer time range (s)</p>
+        </div>
+    </div>
+
     <div class="panel">
-        <p>2. Define luck and skill levels</p>
-        <div class="playerconfigs">
+        <p>Define luck and skill levels</p>
+        <!--<div class="playerconfigs">
             <div class="playerconfig">
                 <h2>Player 1</h2>
                 <p>Skill Score: {skill1}</p>
@@ -60,7 +69,9 @@
                 <input type="range" min="0" max="100" bind:value={luck3}>
             </div>
         </div> -->
-
+    </div>
+    <div class="panel">
+        <p>Variable Explainations</p>
     </div>
 </div>
 
@@ -88,6 +99,10 @@
         font-family: 'IBMPlexSerif', serif;
         background-color: $bg-color;
         color: $text-color;
+    }
+
+    h2 {
+        font-family: 'IBMPlexMono', sans-serif;
     }
 
 // Header //////////////////////////////////////
@@ -142,38 +157,37 @@
 // Terminal //////////////////////////////////////
     
     .mainpanel {
-        border: 1px solid $accent2-color;
+        // display: grid;
+        // grid-template-columns: 3fr;
+        display: flex;
+        border: 1px solid $text-color;
         margin: 0 0.5rem;
-        padding: 0.5rem;
-        display: grid;
-        grid-template-columns: auto auto auto;
+        padding: 0.25rem;
+        background-color: $accent2-color;
+        gap: 0.25rem;
 
         .panel {
-            border: 1px solid $accent1-color;
+            border: 1px solid $text-color;
+            background-color: $bg-color;
             padding: 0.5rem;
         }
     }
 
-    h2 {
-        font-family: 'IBMPlexMono', sans-serif;
-    }
+    .gamemodesbox {
+        border-bottom: 1px solid $accent2-color;
 
-    #step {
-        padding: 1vh;
-        margin: 1vh;
-    }
+        .gamemodes {
+            display: flex;
+            align-items: center;
+            gap: 5px;
 
-    .gamemodes {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+            button {
+                cursor: pointer;
+                border: 1px solid $accent1-color;
 
-        button {
-            cursor: pointer;
-            border: 1px solid $accent1-color;
-
-            img {
-                max-width: 100%;
+                img {
+                    max-width: 100%;
+                }
             }
         }
     }
