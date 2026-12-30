@@ -26,7 +26,7 @@
 <div class="mainpanel">
     <div class="panel">
         <div class="minipanel">
-            <p>Choose a gamemode:</p>
+            <p class="heading">Choose a gamemode:</p>
             <div class="gamemodes">
                 <button onclick={() => gamemode = "cyber"}>
                     <img src="/images/cyber.png" alt="Cyber Hack">
@@ -39,16 +39,18 @@
                 </button>
             </div>
         </div>
-        <div>
+        <div class="minipanel">
             <p>Game length (minutes): {gamelength}</p>
             <input type="range" min="5" max="10" bind:value={gamelength}>
+        </div>
+        <div class="minipanel">
             <p># of trials: {trials}</p>
             <input type="range" min="5" max="25" bind:value={trials}>
         </div>
     </div>
 
     <div class="panel">
-        <p>Define luck and skill levels</p>
+        <p class="heading">Define luck and skill levels</p>
         <div class="playerconfigs">
             <div class="playerconfig">
                 <h2>Player 1</h2>
@@ -161,25 +163,29 @@
 // Terminal //////////////////////////////////////
     
     .mainpanel {
-        // display: grid;
-        // grid-template-columns: 3fr;
         display: flex;
         border: 1px solid $text-color;
         margin: 0 0.5rem;
         padding: 0.25rem;
-        background-color: $accent2-color;
         gap: 0.25rem;
 
         .panel {
-            border: 1px solid $text-color;
+            border: 1px solid $accent1-color;
             background-color: $bg-color;
             padding: 0.5rem;
             padding-top: 0%;
+
+            .heading {
+                background-color: $accent1-color;
+                padding: 0 0.5rem;
+                font-family: 'IBMPlexMono', sans-serif;
+            }
         }
 
         .minipanel {
             padding-bottom: 0.5rem;
-            border-bottom: 1px solid $accent2-color;
+            border-bottom: 1px dashed $accent1-color;
+
         }
     }
 
@@ -192,18 +198,20 @@
         button {
             cursor: pointer;
             background-color: transparent;
-            opacity: 70%;
+            border: 1px solid $accent2-color;
+            opacity: 60%;
+            display: flex;
+            align-items: center;
+            padding: 0.25rem 0;
 
             &:hover {
                 opacity: 100%;
-                background-color: transparent;
-                border: 2px solid $accent2-color;
+                border: 1px solid $accent1-color;
+                outline: 1px solid $accent1-color;
             }
 
             img {
                 max-width: 100%;
-                justify-content: center;
-                background-color: #d1700f;
             }
         }
     }
